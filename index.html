@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #ecf0f1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a8dadc;
+            font-weight: 300;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2744 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideUp 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .fact-card:hover {
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.35);
+            transform: translateY(-5px);
+            border-color: #00ffff;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fact-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #ecf0f1;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .fact-counter {
+            font-size: 0.9rem;
+            color: #00d4ff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .button-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #0f3460;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.5);
+            background: linear-gradient(135deg, #00ffff, #00bbff);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 12px 35px;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .reset-button:hover {
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.5);
+            background: linear-gradient(135deg, #ff8585, #ff6b6b);
+        }
+
+        .progress {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #a8dadc;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .fact-card {
+                padding: 25px;
+                min-height: 150px;
+            }
+
+            .fact-text {
+                font-size: 1.1rem;
+            }
+
+            button {
+                padding: 14px 40px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 Fun Facts</h1>
+            <p class="subtitle">Discover amazing facts about our world</p>
+        </header>
+
+        <div class="fact-card">
+            <div class="fact-text" id="factText">Click the button below to discover an amazing fact!</div>
+            <div class="fact-counter" id="factCounter">Ready to learn</div>
+        </div>
+
+        <div class="button-container">
+            <button onclick="generateRandomFact()">Get Random Fact</button>
+            <button class="reset-button" onclick="resetFacts()">Reset</button>
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found 3,000-year-old honey in Egyptian tombs that was still edible!",
+            "Octopuses have three hearts. Two pump blood to the gills, while the third pumps blood to the rest of the body.",
+            "A group of flamingos is called a 'flamboyance.' Yes, really!",
+            "The Eiffel Tower can be 15 cm taller during the summer due to thermal expansion of the iron.",
+            "Bananas are berries, but strawberries aren't! Botanically, berries have seeds on the inside.",
+            "A day on Venus is longer than a year on Venus. It takes 243 Earth days to rotate once, but only 225 to orbit the sun.",
+            "The fingerprints of koalas are so similar to humans that they could confuse crime scene investigators.",
+            "Cleopatra lived closer to the invention of pizza than to the building of the Great Pyramid.",
+            "Wombats produce cube-shaped poop. Scientists still aren't entirely sure why!",
+            "Tardigrades (water bears) can survive in the vacuum of space and extreme radiation. They might be indestructible!",
+            "The Great Wall of China is not visible from space with the naked eye. It's actually a common myth!",
+            "A shrimp's heart is in its head.",
+            "Scotland's national animal is a unicorn. They've been the national symbol since the 12th century.",
+            "Cows have best friends and get stressed when separated from them.",
+            "The smell of petrichor (fresh rain) is actually caused by a compound called geosmin, produced by bacteria."
+        ];
+
+        let usedFacts = [];
+        let currentFact = null;
+
+        function generateRandomFact() {
+            let availableFacts = facts.filter((_, index) => !usedFacts.includes(index));
+
+            if (availableFacts.length === 0) {
+                document.getElementById('factText').textContent = "You've discovered all the facts! Click Reset to start over.";
+                document.getElementById('factCounter').textContent = "All facts revealed!";
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableFacts.length);
+            const selectedFact = availableFacts[randomIndex];
+            const actualIndex = facts.indexOf(selectedFact);
+
+            if (!usedFacts.includes(actualIndex)) {
+                usedFacts.push(actualIndex);
+            }
+
+            currentFact = selectedFact;
+            document.getElementById('factText').textContent = selectedFact;
+            document.getElementById('factCounter').textContent = `Fact ${usedFacts.length} of ${facts.length}`;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progressPercent = Math.round((usedFacts.length / facts.length) * 100);
+            document.getElementById('progress').textContent = `Progress: ${usedFacts.length}/${facts.length} facts (${progressPercent}%)`;
+        }
+
+        function resetFacts() {
+            usedFacts = [];
+            currentFact = null;
+            document.getElementById('factText').textContent = "Click the button below to discover an amazing fact!";
+            document.getElementById('factCounter').textContent = "Ready to learn";
+            document.getElementById('progress').textContent = "";
+        }
+
+        // Generate initial fact on page load
+        window.addEventListener('load', () => {
+            generateRandomFact();
+        });
+    </script>
+</body>
+</html>
